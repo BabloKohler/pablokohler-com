@@ -9,6 +9,7 @@ import Logos2 from './Logos2.astro';
 import CasesMag from './CasesMag.astro';
 import About from '../home/About.astro';
 import AuLinks2 from './AuLinks2.astro';
+import SiteSwitch from '../SiteSwitch.astro';
 import { HOME, HOME_AU } from '../../data/home';
 import type { Lang, UiDictionary } from '../../i18n';
 
@@ -31,3 +32,4 @@ const c = variant === 'au' ? HOME_AU : HOME[lang];
   <About t={c.about} />
 </div>
 <Close2 c={c} t={t.contact} lang={lang} copyright={variant === 'au' ? t.contact.footerCopy : undefined} />
+{variant === 'au' && <SiteSwitch />}
