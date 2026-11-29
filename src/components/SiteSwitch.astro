@@ -1,0 +1,54 @@
+---
+// Solo en el sitio .com.au: al final de cada página, un botón para ir al sitio .com.
+// El parámetro ?site=com hace que pablokohler.com guarde una cookie y no vuelva a redirigir a este sitio.
+---
+
+<div class="switch">
+  <a class="btn-switch" href="https://pablokohler.com/en/?site=com" rel="noopener" data-track="site_switch_click" data-track-location="footer">
+    Go to the .com site <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<style>
+  .switch {
+    display: flex;
+    justify-content: center;
+    padding: 28px var(--pad, 24px) calc(28px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--ink-12);
+  }
+  .btn-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 1px solid var(--ink);
+    border-radius: 100px;
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: var(--fs-body);
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .btn-switch span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+  .btn-switch:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-switch:hover span {
+    transform: translateX(4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-switch,
+    .btn-switch span {
+      transition: none;
+    }
+  }
+</style>

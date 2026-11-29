@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import Nav from '../components/Nav.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import SiteSwitch from '../components/SiteSwitch.astro';
 import portrait from '../assets/about/pablo-kohler.jpg';
 import type { Lang, UiDictionary } from '../i18n';
 import { IS_AU, MAIN_URL, AU_URL, isSharedEnPath } from '../site-target';
@@ -197,6 +198,7 @@ const structuredData = {
     <div class="grain"></div>
     {!hideNav && <Nav lang={lang} t={navDict} otherLangHref={otherLangHref} back={back} showLangSwitch={!IS_AU} />}
     <slot />
+    {IS_AU && !hideNav && <SiteSwitch />}
     <CookieConsent lang={lang} t={cookieDict} />
 
     <script>

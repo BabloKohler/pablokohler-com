@@ -2,6 +2,622 @@
   "redirects": [
     {
       "source": "/",
+      "destination": "https://pablokohler.com.au/en/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es",
+      "destination": "https://pablokohler.com.au/en/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/",
+      "destination": "https://pablokohler.com.au/en/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/casos/:slug",
+      "destination": "https://pablokohler.com.au/en/cases/:slug",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/casos/:slug/",
+      "destination": "https://pablokohler.com.au/en/cases/:slug/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/privacidad",
+      "destination": "https://pablokohler.com.au/en/privacy",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/privacidad/",
+      "destination": "https://pablokohler.com.au/en/privacy/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/blog",
+      "destination": "https://pablokohler.com.au/en/blog",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/blog/",
+      "destination": "https://pablokohler.com.au/en/blog/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/servicios/seo",
+      "destination": "https://pablokohler.com.au/en/local-seo",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/servicios/seo/",
+      "destination": "https://pablokohler.com.au/en/local-seo/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/servicios/google-ads",
+      "destination": "https://pablokohler.com.au/en/google-ads",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/servicios/google-ads/",
+      "destination": "https://pablokohler.com.au/en/google-ads/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/servicios/redes-sociales-meta-ads",
+      "destination": "https://pablokohler.com.au/en/social-media-ads",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/es/servicios/redes-sociales-meta-ads/",
+      "destination": "https://pablokohler.com.au/en/social-media-ads/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/en/services/seo",
+      "destination": "https://pablokohler.com.au/en/local-seo",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/en/services/seo/",
+      "destination": "https://pablokohler.com.au/en/local-seo/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/en/services/google-ads",
+      "destination": "https://pablokohler.com.au/en/google-ads",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/en/services/google-ads/",
+      "destination": "https://pablokohler.com.au/en/google-ads/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/en/services/social-media-ads",
+      "destination": "https://pablokohler.com.au/en/social-media-ads",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/en/services/social-media-ads/",
+      "destination": "https://pablokohler.com.au/en/social-media-ads/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://pablokohler.com.au/$1",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?pablokohler\\.com$"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AU"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "site",
+          "value": "com"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ]
+    },
+    {
+      "source": "/",
       "destination": "/es/",
       "permanent": true,
       "missing": [
@@ -135,6 +751,22 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "site",
+          "value": "com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "site=com; Path=/; Max-Age=31536000; SameSite=Lax"
+        }
+      ]
+    },
     {
       "source": "/eric(.*)",
       "headers": [
