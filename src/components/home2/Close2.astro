@@ -7,11 +7,13 @@ import type { Lang, UiDictionary } from '../../i18n';
 
 interface Props {
   copyright?: string;
+  /** Solo en el .com.au: enlace discreto para ir al sitio .com (el parámetro ?site=com evita volver a redirigir). */
+  siteSwitch?: boolean;
   c: HomeCopy;
   t: UiDictionary['contact'];
   lang: Lang;
 }
-const { c, t, lang, copyright = HOME_COPYRIGHT } = Astro.props;
+const { c, t, lang, copyright = HOME_COPYRIGHT, siteSwitch = false } = Astro.props;
 const privacyHref = `/${lang}/${lang === 'es' ? 'privacidad' : 'privacy'}/`;
 ---
 
@@ -38,7 +40,16 @@ const privacyHref = `/${lang}/${lang === 'es' ? 'privacidad' : 'privacy'}/`;
       <Image src={wordmark} alt="Pablo Kohler" height={96} format="webp" quality={90} />
     </div>
     <span class="foot-copy">{copyright}</span>
-    <a href={privacyHref} class="foot-privacy">{t.privacyLink}</a>
+    <span class="foot-links">
+      <a href={privacyHref} class="foot-privacy">{t.privacyLink}</a>
+      {
+        siteSwitch && (
+          <a href="https://pablokohler.com/en/?site=com" class="foot-switch" rel="noopener" data-track="site_switch_click" data-track-location="footer">
+            Go to the .com site
+          </a>
+        )
+      }
+    </span>
   </footer>
 </section>
 
@@ -151,6 +162,24 @@ const privacyHref = `/${lang}/${lang === 'es' ? 'privacidad' : 'privacy'}/`;
   }
   .foot-privacy:hover {
     color: var(--paper);
+  }
+  .foot-links {
+    display: flex;
+    align-items: baseline;
+    gap: 22px;
+  }
+  /* Casi oculto: texto pequeño y apagado, que se aclara al pasar el cursor. */
+  .foot-switch {
+    font-size: var(--fs-small);
+    color: rgba(250, 246, 240, 0.5);
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+  .foot-switch:hover,
+  .foot-switch:focus-visible {
+    color: var(--paper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   /* Celular: logo grande y centrado, sin el texto de copyright. */
