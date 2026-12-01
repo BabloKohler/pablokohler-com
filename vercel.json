@@ -724,17 +724,37 @@
       "permanent": true
     },
     {
-      "source": "/category/:path*",
+      "source": "/category/web-design/",
       "destination": "/es/#trabajo",
       "permanent": true
     },
     {
-      "source": "/author/:path*",
+      "source": "/category/writing/",
+      "destination": "/es/#trabajo",
+      "permanent": true
+    },
+    {
+      "source": "/category/(.*)",
+      "destination": "/es/#trabajo",
+      "permanent": true
+    },
+    {
+      "source": "/author/pablo-kohler/",
       "destination": "/es/#sobre-mi",
       "permanent": true
     },
     {
-      "source": "/faq-items/:path*",
+      "source": "/author/p-kohlerlaragmail-com/",
+      "destination": "/es/#sobre-mi",
+      "permanent": true
+    },
+    {
+      "source": "/author/(.*)",
+      "destination": "/es/#sobre-mi",
+      "permanent": true
+    },
+    {
+      "source": "/faq-items/(.*)",
       "destination": "/es/",
       "permanent": true
     }
