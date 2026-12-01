@@ -118,24 +118,24 @@ export const es = {
     privacyLink: 'Privacidad',
   },
   cookieConsent: {
-    message: 'Uso cookies para entender cómo se usa este sitio. Puedes aceptarlas o rechazarlas — no cambia lo que puedes ver o hacer acá.',
+    message: 'Uso cookies para entender cómo se usa este sitio. Si las rechazas, solo cuento visitas anónimas, sin cookies ni nada asociado a ti. El sitio funciona igual en ambos casos.',
     accept: 'Aceptar',
     reject: 'Rechazar',
     policyLink: 'Ver política de privacidad',
   },
   privacyPage: {
     title: 'Privacidad y cookies',
-    updated: 'Última actualización: octubre de 2026',
+    updated: 'Última actualización: diciembre de 2026',
     intro:
       'Este sitio es simple y no vende ni comparte tus datos. Acá te explico, en lenguaje claro, qué información recopilo y para qué.',
     sections: [
       {
         heading: 'Qué datos recopilo',
-        body: 'El formulario de contacto usa Formspree para gestionar los mensajes: tu nombre, email y mensaje se envían a sus servidores para que pueda responderte. Las tipografías del sitio se cargan desde los servidores de Google Fonts, lo que implica una solicitud a Google al abrir la página.',
+        body: 'El formulario de contacto usa Formspree para gestionar los mensajes: tu nombre, email y mensaje se envían a sus servidores para que pueda responderte. Las tipografías se sirven desde este mismo sitio, sin pedirlas a terceros.',
       },
       {
         heading: 'Cookies y analítica',
-        body: 'Si aceptas las cookies, uso Google Analytics 4 para entender qué páginas se visitan y cómo llega la gente al sitio — datos agregados, no vinculados a tu identidad. Google guarda cookies como _ga y _ga_* por hasta 2 años. Si rechazas, no se carga ningún script de analítica ni se guarda ninguna cookie de este tipo.',
+        body: 'Uso Google Analytics 4 para entender qué páginas se visitan y cómo llega la gente al sitio — datos agregados, no vinculados a tu identidad. Si aceptas las cookies, Google guarda cookies como _ga y _ga_* por hasta 2 años. Si las rechazas, no se guarda ninguna cookie de analítica: solo se envían señales técnicas básicas (como la página visitada y el tipo de navegador) para contar la visita de forma anónima.',
       },
       {
         heading: 'Tus derechos',
