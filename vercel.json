@@ -1,4 +1,5 @@
 {
+  "trailingSlash": true,
   "redirects": [
     {
       "source": "/",
@@ -684,17 +685,17 @@
     },
     {
       "source": "/docomomo-web-design-for-an-international-architecture-conference/",
-      "destination": "/es/casos/docomomo",
+      "destination": "/es/casos/docomomo/",
       "permanent": true
     },
     {
       "source": "/one-health-article/",
-      "destination": "/es/casos/one-health",
+      "destination": "/es/casos/one-health/",
       "permanent": true
     },
     {
       "source": "/clients/docomomo/",
-      "destination": "/es/casos/docomomo",
+      "destination": "/es/casos/docomomo/",
       "permanent": true
     },
     {
@@ -723,18 +724,18 @@
       "permanent": true
     },
     {
-      "source": "/category/web-design/",
+      "source": "/category/:path*",
       "destination": "/es/#trabajo",
       "permanent": true
     },
     {
-      "source": "/category/writing/",
-      "destination": "/es/#trabajo",
-      "permanent": true
-    },
-    {
-      "source": "/author/pablo-kohler/",
+      "source": "/author/:path*",
       "destination": "/es/#sobre-mi",
+      "permanent": true
+    },
+    {
+      "source": "/faq-items/:path*",
+      "destination": "/es/",
       "permanent": true
     }
   ],

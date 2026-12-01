@@ -1,0 +1,102 @@
+---
+interface Item {
+  href: string;
+  title: string;
+  meta: string;
+}
+interface Props {
+  heading: string;
+  items: Item[];
+  serviceLabel: string;
+  service: { href: string; label: string };
+}
+const { heading, items, serviceLabel, service } = Astro.props;
+---
+
+<section class="case-more" aria-labelledby="case-more-h">
+  <h2 id="case-more-h">{heading}</h2>
+  <ul>
+    {
+      items.map((it) => (
+        <li>
+          <a href={it.href}>
+            <span class="t">{it.title}</span>
+            <span class="m">{it.meta}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="svc">
+    {serviceLabel} <a href={service.href}>{service.label} →</a>
+  </p>
+</section>
+
+<style>
+  .case-more {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(40px, 6vh, 72px) clamp(24px, 5vw, 72px) 0;
+    border-top: 1px solid var(--ink-12);
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: var(--fs-h3);
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+  }
+  li {
+    border-bottom: 1px solid var(--ink-12);
+  }
+  li a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .t {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  li a:hover .t,
+  li a:focus-visible .t {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .m {
+    font-size: var(--fs-small);
+    color: var(--ink-60);
+  }
+  .svc {
+    margin-top: 28px;
+    font-size: var(--fs-small);
+    color: var(--ink-60);
+  }
+  .svc a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 720px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

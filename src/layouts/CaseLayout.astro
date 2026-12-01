@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import CaseHero from '../components/case/CaseHero.astro';
 import CaseCover from '../components/case/CaseCover.astro';
@@ -8,6 +8,8 @@ import CaseShowcase from '../components/case/CaseShowcase.astro';
 import MetricsStrip from '../components/case/MetricsStrip.astro';
 import CaseBody from '../components/case/CaseBody.astro';
 import CaseNextLink from '../components/case/CaseNextLink.astro';
+import CaseMore from '../components/case/CaseMore.astro';
+import { relatedService } from '../data/case-links';
 import type { Lang, UiDictionary } from '../i18n';
 
 interface Props {
@@ -31,6 +33,16 @@ const clip = (s: string, n: number) => {
 };
 const shortTitle = d.seoTitle ?? d.title;
 const pagePath = lang === 'es' ? esHref : enHref;
+
+// Enlaces internos: el resto de los casos (mismo idioma) y el servicio relacionado con este caso.
+const others = (await getCollection(lang === 'es' ? 'cases-es' : 'cases-en'))
+  .filter((c) => c.id !== entry.id)
+  .map((c) => ({
+    href: `/${lang}/${lang === 'es' ? 'casos' : 'cases'}/${c.id}/`,
+    title: c.data.title,
+    meta: `${c.data.client} · ${c.data.year}`,
+  }));
+const service = relatedService(entry.id, lang);
 ---
 
 <BaseLayout
@@ -61,5 +73,6 @@ const pagePath = lang === 'es' ? esHref : enHref;
     metaLabels={t.caseDetail}
     sections={[d.sections.context, d.sections.work, d.sections.result]}
   />
+  <CaseMore heading={t.caseDetail.moreCases} items={others} serviceLabel={t.caseDetail.relatedService} service={service} />
   <CaseNextLink href={nextHref} label={d.nextCaseTitle} nextCaseLabel={t.caseDetail.nextCase} />
 </BaseLayout>

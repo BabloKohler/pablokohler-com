@@ -153,6 +153,8 @@ export const en = {
   caseDetail: {
     back: '← Back to case studies',
     nextCase: 'Next case',
+    moreCases: 'More case studies',
+    relatedService: 'Related service:',
     coverNote: 'project image / mockup here',
     metricLabel: 'METRIC',
     metaClient: 'Client',

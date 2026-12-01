@@ -8,6 +8,9 @@ const isAU = process.env.SITE_TARGET === 'au';
 export default defineConfig({
   site: isAU ? 'https://pablokohler.com.au' : 'https://pablokohler.com',
 
+  // Todas las URLs terminan en "/" (coincide con el sitemap, los enlaces internos, el canonical y vercel.json).
+  trailingSlash: 'always',
+
   // El redirect "/" → "/es/" y todos los redirects 301 de las URLs viejas de
   // WordPress viven en vercel.json (301 reales a nivel de edge, no meta-refresh).
   i18n: {

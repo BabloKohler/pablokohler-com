@@ -98,6 +98,8 @@ export interface UiDictionary {
   caseDetail: {
     back: string;
     nextCase: string;
+    moreCases: string;
+    relatedService: string;
     coverNote: string;
     metricLabel: string;
     metaClient: string;
