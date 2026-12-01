@@ -42,22 +42,34 @@ const slash = (p: string) => (p.endsWith('/') || p.includes('#') || p.includes('
 const esHref = slash(Astro.props.esHref);
 const enHref = slash(Astro.props.enHref);
 const otherLangHref = lang === 'es' ? enHref : esHref;
-const canonicalHref = new URL(lang === 'es' ? esHref : enHref, Astro.site);
+// Los casos en inglés existen idénticos en .com y .com.au: la versión canónica vive en el .com.au
+// (el .com conserva los casos en español). Así Google no tiene que elegir entre dos páginas iguales.
+const isCaseEn = /^\/en\/cases\/[a-z0-9-]+\/$/.test(enHref);
+const enCaseOnAu = !IS_AU && isCaseEn;
+const canonicalHref = enCaseOnAu && lang === 'en' ? new URL(enHref, AU_URL) : new URL(lang === 'es' ? esHref : enHref, Astro.site);
 
-// hreflang: en .com ES + EN (+ en-AU cruzado en las páginas compartidas); en .com.au solo en-AU y x-default
-// hacia sí mismo, porque pablokohler.com redirige entero al .com.au y no puede ser alternativa.
+// hreflang recíproco: las páginas que existen en AMBOS dominios (portada, privacidad, casos) declaran exactamente
+// el mismo conjunto de alternativas en el .com y en el .com.au; si no, Google ignora el hreflang.
+// Casos: el inglés canónico vive en el .com.au (ver canonicalHref). Resto de páginas: solo apuntan a sí mismas.
 const shared = isSharedEnPath(enHref);
-const alternates: { hl: string; href: URL }[] = IS_AU
-  ? [
-      { hl: 'en-AU', href: new URL(enHref, AU_URL) },
-      { hl: 'x-default', href: new URL(enHref, AU_URL) },
-    ]
-  : [
-      { hl: 'es', href: new URL(esHref, MAIN_URL) },
-      { hl: 'en', href: new URL(enHref, MAIN_URL) },
-      ...(shared ? [{ hl: 'en-AU', href: new URL(enHref, AU_URL) }] : []),
-      { hl: 'x-default', href: new URL(esHref, MAIN_URL) },
-    ];
+const sharedAlternates: { hl: string; href: URL }[] = [
+  { hl: 'es', href: new URL(esHref, MAIN_URL) },
+  { hl: 'en', href: new URL(enHref, isCaseEn ? AU_URL : MAIN_URL) },
+  ...(isCaseEn ? [] : [{ hl: 'en-AU', href: new URL(enHref, AU_URL) }]),
+  { hl: 'x-default', href: new URL(esHref, MAIN_URL) },
+];
+const alternates: { hl: string; href: URL }[] = shared
+  ? sharedAlternates
+  : IS_AU
+    ? [
+        { hl: 'en-AU', href: new URL(enHref, AU_URL) },
+        { hl: 'x-default', href: new URL(enHref, AU_URL) },
+      ]
+    : [
+        { hl: 'es', href: new URL(esHref, MAIN_URL) },
+        { hl: 'en', href: new URL(enHref, MAIN_URL) },
+        { hl: 'x-default', href: new URL(esHref, MAIN_URL) },
+      ];
 const htmlLang = lang === 'es' ? 'es' : IS_AU ? 'en-AU' : 'en';
 const ogLocale = lang === 'es' ? 'es_CL' : IS_AU ? 'en_AU' : 'en_US';
 const ogLocaleAlt = lang === 'es' ? 'en_US' : 'es_CL';

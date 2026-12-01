@@ -25,9 +25,10 @@ export default defineConfig({
   // El blog está vacío (noindex): fuera del sitemap hasta que haya artículos. Quitar `/blog/` de este filtro al publicar el primero.
   // /eric/ es una página privada para un cliente (noindex): tampoco va en el sitemap.
   // /pantry/ es una herramienta privada de un viaje (noindex): tampoco va en el sitemap.
+  // Los casos en inglés del .com tienen su canónica en el .com.au: solo van en el sitemap del .com.au.
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/blog/') && !page.includes('/eric/') && !page.includes('/pantry/') && !(isAU && page.includes('/es/')),
+      filter: (page) => !page.includes('/blog/') && !page.includes('/eric/') && !page.includes('/pantry/') && !(isAU && page.includes('/es/')) && !(!isAU && page.includes('/en/cases/')),
     }),
   ],
 });
